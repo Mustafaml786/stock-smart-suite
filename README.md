@@ -1,73 +1,101 @@
-# Welcome to your Lovable project
 
-## Project info
+# Stock Smart Suite
 
-**URL**: https://lovable.dev/projects/724850e1-3771-4fd7-afcd-7a313f201d4d
+A modern inventory and stock management web application built with React, TypeScript, Tailwind CSS, shadcn/ui, and Vite. Easily manage inventory items, custom categories, stock levels, customers, vendors, invoices, and quotations with a user-friendly interface.
 
-## How can I edit this code?
+## Features
 
-There are several ways of editing your application.
+- 📦 Items: Add, edit, categorize, and organize your products.
+- 🏷️ Custom Categories: Create your own categories for better organization.
+- 🏪 Stock Tracking: Manage and monitor real-time stock levels.
+- 📑 Invoices & Quotations: Create and manage invoices and quotations.
+- 👥 Customers & Vendors: Track contacts and transaction histories.
+- ⚙️ Settings: Update your profile, notifications, preferences, and security settings.
+- 🔐 Authentication & Secure Data
 
-**Use Lovable**
+---
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/724850e1-3771-4fd7-afcd-7a313f201d4d) and start prompting.
+## Tech Stack
 
-Changes made via Lovable will be committed automatically to this repo.
+- [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vitejs.dev/) for blazing-fast development
+- [Tailwind CSS](https://tailwindcss.com/) & [shadcn/ui](https://ui.shadcn.com/) for beautiful, responsive UI
+- [TanStack React Query](https://tanstack.com/query/latest) for data synchronization
+- [Supabase](https://supabase.com/) (recommended) for PostgreSQL backend & authentication
+- [Lucide Icons](https://lucide.dev/) for crisp icons
 
-**Use your preferred IDE**
+---
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Getting Started
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### 1. Clone the Project
 
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
+```bash
 git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
 cd <YOUR_PROJECT_NAME>
+```
 
-# Step 3: Install the necessary dependencies.
-npm i
+### 2. Install Dependencies
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
+npm install
+```
+
+### 3. Start Development Server
+
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+### 4. Set up the Database (Recommended: Supabase)
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+1. Create a free [Supabase](https://supabase.com/) project.
+2. In Supabase, create a table named `items` with columns like `id`, `name`, `category`, `unitOfMeasure`, `quantity`, etc.
+3. Go to Lovable and connect your project to Supabase (use the green "Supabase" button in the top right).
+4. Add your Supabase project URL and anon/public key to your environment (Lovable or locally as `.env`):
 
-**Use GitHub Codespaces**
+    ```
+    VITE_SUPABASE_URL=your-supabase-url
+    VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
+    ```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+5. Update the frontend to use Supabase for CRUD operations if not already done.
 
-## What technologies are used for this project?
+See [Supabase Setup Docs](https://docs.lovable.dev/integrations/supabase/) for details.
 
-This project is built with:
+---
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Folder Structure
 
-## How can I deploy this project?
+```
+src/
+  components/ # UI and form components
+  hooks/      # Custom React hooks
+  pages/      # Main app pages like Items, Dashboard, Settings, etc.
+  App.tsx     # Main app entrypoint
+  main.tsx    # Vite entrypoint
+public/
+  favicon.ico
+  placeholder.svg
+```
 
-Simply open [Lovable](https://lovable.dev/projects/724850e1-3771-4fd7-afcd-7a313f201d4d) and click on Share -> Publish.
+---
 
-## Can I connect a custom domain to my Lovable project?
+## Deployment
 
-Yes, you can!
+Easily deploy on Lovable. You can also export to GitHub and deploy to Vercel, Netlify, or your own infrastructure.
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+---
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+## Community & Support
+
+- [Lovable Documentation](https://docs.lovable.dev/)
+- [Supabase Docs](https://supabase.com/docs)
+- [Ask Questions on Discord](https://discord.gg/ZtQUyGMtTm)
+
+---
+
+## License
+
+This project is open source and free to use.
+
