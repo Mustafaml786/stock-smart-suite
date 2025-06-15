@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { 
@@ -14,7 +15,7 @@ import {
 } from "lucide-react";
 
 const menuItems = [
-  { icon: LayoutDashboard, label: 'Dashboard', href: '/', active: true },
+  { icon: LayoutDashboard, label: 'Dashboard', href: '/dashboard' },
   { icon: Package, label: 'Items', href: '/items' },
   { icon: BarChart3, label: 'Stock', href: '/stock' },
   { icon: FileText, label: 'Invoices', href: '/invoices' },
@@ -25,6 +26,8 @@ const menuItems = [
 ];
 
 export const Sidebar = () => {
+  const location = useLocation();
+
   return (
     <div className="w-64 bg-white shadow-lg border-r">
       <div className="p-6 border-b">
@@ -34,21 +37,26 @@ export const Sidebar = () => {
       
       <nav className="p-4">
         <ul className="space-y-2">
-          {menuItems.map((item) => (
-            <li key={item.label}>
-              <Button
-                variant={item.active ? "default" : "ghost"}
-                className={cn(
-                  "w-full justify-start",
-                  item.active && "bg-primary text-primary-foreground"
-                )}
-                onClick={() => console.log(`Navigate to ${item.href}`)}
-              >
-                <item.icon className="h-4 w-4 mr-3" />
-                {item.label}
-              </Button>
-            </li>
-          ))}
+          {menuItems.map((item) => {
+            const isActive = location.pathname === item.href;
+            return (
+              <li key={item.label}>
+                <Button
+                  variant={isActive ? "default" : "ghost"}
+                  className={cn(
+                    "w-full justify-start",
+                    isActive && "bg-primary text-primary-foreground"
+                  )}
+                  asChild
+                >
+                  <Link to={item.href}>
+                    <item.icon className="h-4 w-4 mr-3" />
+                    {item.label}
+                  </Link>
+                </Button>
+              </li>
+            );
+          })}
         </ul>
       </nav>
     </div>
