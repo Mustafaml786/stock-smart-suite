@@ -45,7 +45,7 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({
   return (
     <div className="space-y-6">
       {/* Action Buttons */}
-      <div className="flex gap-2 justify-end">
+      <div className="flex gap-2 justify-end no-print">
         <Button variant="outline" onClick={onDownload}>
           <Download className="h-4 w-4 mr-2" />
           Download PDF
