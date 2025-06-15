@@ -14,15 +14,12 @@ const DashboardHeaderUser = () => {
 
   return (
     <div className="flex items-center gap-4">
-      <div className="flex items-center gap-2">
-        <Avatar className="h-8 w-8">
-          <AvatarImage src="" alt={user || "User"} />
-          <AvatarFallback className="bg-primary text-primary-foreground">
-            {user ? getInitials(user) : <User className="h-4 w-4" />}
-          </AvatarFallback>
-        </Avatar>
-        <span className="text-gray-700 text-sm font-medium">{user}</span>
-      </div>
+      <Avatar className="h-8 w-8">
+        <AvatarImage src="" alt={user || "User"} />
+        <AvatarFallback className="bg-primary text-primary-foreground">
+          {user ? getInitials(user) : <User className="h-4 w-4" />}
+        </AvatarFallback>
+      </Avatar>
       <Button size="sm" variant="ghost" onClick={logout}>
         Logout
       </Button>
