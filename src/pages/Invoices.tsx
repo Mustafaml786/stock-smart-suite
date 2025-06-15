@@ -17,6 +17,7 @@ interface Invoice {
   invoiceNumber: string;
   customerName: string;
   customerEmail: string;
+  customerAddress?: string;
   date: string;
   dueDate: string;
   status: 'draft' | 'sent' | 'paid' | 'overdue';
@@ -24,6 +25,7 @@ interface Invoice {
   tax: number;
   total: number;
   items: InvoiceItem[];
+  notes?: string;
 }
 
 interface InvoiceItem {
@@ -51,7 +53,8 @@ const Invoices = () => {
       total: 1100,
       items: [
         { id: '1', name: 'Product A', description: 'High quality product', quantity: 2, price: 500, total: 1000 }
-      ]
+      ],
+      notes: 'Thank you for your business!'
     },
     {
       id: '2',
@@ -273,7 +276,7 @@ Inventory Pro Team`;
       }
 
       // Hide action buttons for printing
-      const actionButtons = element.querySelector('.no-print');
+      const actionButtons = element.querySelector('.no-print') as HTMLElement;
       if (actionButtons) {
         actionButtons.style.display = 'none';
       }
