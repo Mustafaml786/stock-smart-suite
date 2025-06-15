@@ -3,6 +3,7 @@ import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Package, Users, FileText, TrendingUp, AlertTriangle, DollarSign } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { StatsCards } from "@/components/dashboard/StatsCards";
 import { RecentActivity } from "@/components/dashboard/RecentActivity";
@@ -17,13 +18,17 @@ const Dashboard = () => {
           <div className="flex items-center justify-between">
             <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
             <div className="flex items-center space-x-4">
-              <Button variant="outline" size="sm">
-                <FileText className="h-4 w-4 mr-2" />
-                New Invoice
+              <Button variant="outline" size="sm" asChild>
+                <Link to="/invoices">
+                  <FileText className="h-4 w-4 mr-2" />
+                  New Invoice
+                </Link>
               </Button>
-              <Button size="sm">
-                <Package className="h-4 w-4 mr-2" />
-                Add Item
+              <Button size="sm" asChild>
+                <Link to="/items">
+                  <Package className="h-4 w-4 mr-2" />
+                  Add Item
+                </Link>
               </Button>
             </div>
           </div>
