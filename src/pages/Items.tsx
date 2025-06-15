@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -31,7 +30,7 @@ interface Item {
   createdAt: string;
 }
 
-const categories = [
+const defaultCategories = [
   'Electronics',
   'Clothing',
   'Books',
@@ -96,11 +95,14 @@ const mockItems: Item[] = [
 
 const Items = () => {
   const [items, setItems] = useState<Item[]>(mockItems);
+  const [categories, setCategories] = useState<string[]>(defaultCategories);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<Item | null>(null);
+  const [isAddingCategory, setIsAddingCategory] = useState(false);
+  const [newCategoryName, setNewCategoryName] = useState('');
 
   const [formData, setFormData] = useState({
     name: '',
@@ -130,6 +132,16 @@ const Items = () => {
 
   const handleInputChange = (field: string, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
+  };
+
+  const handleAddCategory = () => {
+    if (newCategoryName.trim() && !categories.includes(newCategoryName.trim())) {
+      const updatedCategories = [...categories, newCategoryName.trim()];
+      setCategories(updatedCategories);
+      setFormData(prev => ({ ...prev, category: newCategoryName.trim() }));
+      setNewCategoryName('');
+      setIsAddingCategory(false);
+    }
   };
 
   const resetForm = () => {
@@ -232,6 +244,58 @@ const Items = () => {
     setItems(prev => prev.filter(item => item.id !== id));
   };
 
+  const CategorySelect = () => (
+    <div className="space-y-2">
+      <Label htmlFor="category">Category *</Label>
+      {isAddingCategory ? (
+        <div className="space-y-2">
+          <Input
+            value={newCategoryName}
+            onChange={(e) => setNewCategoryName(e.target.value)}
+            placeholder="Enter new category name"
+            onKeyPress={(e) => {
+              if (e.key === 'Enter') {
+                handleAddCategory();
+              }
+            }}
+          />
+          <div className="flex space-x-2">
+            <Button size="sm" onClick={handleAddCategory}>
+              Add
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => {
+              setIsAddingCategory(false);
+              setNewCategoryName('');
+            }}>
+              Cancel
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <Select value={formData.category} onValueChange={(value) => {
+          if (value === 'add-new') {
+            setIsAddingCategory(true);
+          } else {
+            handleInputChange('category', value);
+          }
+        }}>
+          <SelectTrigger>
+            <SelectValue placeholder="Select category" />
+          </SelectTrigger>
+          <SelectContent>
+            {categories.map(category => (
+              <SelectItem key={category} value={category}>{category}</SelectItem>
+            ))}
+            <SelectItem value="add-new" className="text-blue-600 font-medium">
+              <Plus className="h-4 w-4 mr-2" />
+              Add New Category
+            </SelectItem>
+          </SelectContent>
+        </Select>
+      )}
+    </div>
+  );
+
   const ItemForm = ({ isEdit = false }) => (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-h-[500px] overflow-y-auto">
       <div className="space-y-2">
@@ -265,19 +329,7 @@ const Items = () => {
         />
       </div>
 
-      <div className="space-y-2">
-        <Label htmlFor="category">Category *</Label>
-        <Select value={formData.category} onValueChange={(value) => handleInputChange('category', value)}>
-          <SelectTrigger>
-            <SelectValue placeholder="Select category" />
-          </SelectTrigger>
-          <SelectContent>
-            {categories.map(category => (
-              <SelectItem key={category} value={category}>{category}</SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
+      <CategorySelect />
 
       <div className="space-y-2">
         <Label htmlFor="unitOfMeasure">Unit of Measure *</Label>
