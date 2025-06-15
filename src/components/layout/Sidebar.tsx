@@ -1,0 +1,56 @@
+
+import React from 'react';
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { 
+  LayoutDashboard, 
+  Package, 
+  Users, 
+  FileText, 
+  Receipt, 
+  Settings,
+  BarChart3,
+  Truck
+} from "lucide-react";
+
+const menuItems = [
+  { icon: LayoutDashboard, label: 'Dashboard', href: '/', active: true },
+  { icon: Package, label: 'Items', href: '/items' },
+  { icon: BarChart3, label: 'Stock', href: '/stock' },
+  { icon: FileText, label: 'Invoices', href: '/invoices' },
+  { icon: Receipt, label: 'Quotations', href: '/quotations' },
+  { icon: Users, label: 'Customers', href: '/customers' },
+  { icon: Truck, label: 'Vendors', href: '/vendors' },
+  { icon: Settings, label: 'Settings', href: '/settings' },
+];
+
+export const Sidebar = () => {
+  return (
+    <div className="w-64 bg-white shadow-lg border-r">
+      <div className="p-6 border-b">
+        <h2 className="text-xl font-bold text-gray-900">Inventory Pro</h2>
+        <p className="text-sm text-gray-500">Management System</p>
+      </div>
+      
+      <nav className="p-4">
+        <ul className="space-y-2">
+          {menuItems.map((item) => (
+            <li key={item.label}>
+              <Button
+                variant={item.active ? "default" : "ghost"}
+                className={cn(
+                  "w-full justify-start",
+                  item.active && "bg-primary text-primary-foreground"
+                )}
+                onClick={() => console.log(`Navigate to ${item.href}`)}
+              >
+                <item.icon className="h-4 w-4 mr-3" />
+                {item.label}
+              </Button>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  );
+};
