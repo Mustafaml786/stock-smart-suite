@@ -36,17 +36,17 @@ const statsData = [
 
 export const StatsCards = () => {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-6">
       {statsData.map((stat) => (
-        <Card key={stat.title}>
+        <Card key={stat.title} className="p-3 lg:p-6">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">
+            <CardTitle className="text-xs lg:text-sm font-medium text-gray-600 truncate">
               {stat.title}
             </CardTitle>
-            <stat.icon className={`h-4 w-4 ${stat.color}`} />
+            <stat.icon className={`h-3 w-3 lg:h-4 lg:w-4 ${stat.color} flex-shrink-0`} />
           </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{stat.value}</div>
+          <CardContent className="p-0">
+            <div className="text-lg lg:text-2xl font-bold truncate">{stat.value}</div>
             <p className="text-xs text-green-600 font-medium">
               {stat.change} from last month
             </p>

@@ -1,8 +1,9 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { 
   LayoutDashboard, 
   Package, 
@@ -11,7 +12,8 @@ import {
   Receipt, 
   Settings,
   BarChart3,
-  Truck
+  Truck,
+  Menu
 } from "lucide-react";
 
 const menuItems = [
@@ -25,17 +27,17 @@ const menuItems = [
   { icon: Settings, label: 'Settings', href: '/settings' },
 ];
 
-export const Sidebar = () => {
+const SidebarContent = () => {
   const location = useLocation();
 
   return (
-    <div className="w-64 bg-white shadow-lg border-r">
+    <div className="flex flex-col h-full">
       <div className="p-6 border-b">
         <h2 className="text-xl font-bold text-gray-900">Inventory Pro</h2>
         <p className="text-sm text-gray-500">Management System</p>
       </div>
       
-      <nav className="p-4">
+      <nav className="flex-1 p-4">
         <ul className="space-y-2">
           {menuItems.map((item) => {
             const isActive = location.pathname === item.href;
@@ -60,5 +62,28 @@ export const Sidebar = () => {
         </ul>
       </nav>
     </div>
+  );
+};
+
+export const Sidebar = () => {
+  return (
+    <>
+      {/* Desktop Sidebar */}
+      <div className="hidden lg:block w-64 bg-white shadow-lg border-r">
+        <SidebarContent />
+      </div>
+
+      {/* Mobile Sidebar */}
+      <Sheet>
+        <SheetTrigger asChild className="lg:hidden">
+          <Button variant="ghost" size="sm" className="p-2">
+            <Menu className="h-5 w-5" />
+          </Button>
+        </SheetTrigger>
+        <SheetContent side="left" className="w-64 p-0">
+          <SidebarContent />
+        </SheetContent>
+      </Sheet>
+    </>
   );
 };

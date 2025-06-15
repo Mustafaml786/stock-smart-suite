@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -99,5 +100,28 @@
 
   body {
     @apply bg-background text-foreground;
+  }
+
+  /* Ensure proper mobile viewport handling */
+  html {
+    @apply text-base;
+  }
+
+  /* Improve text readability on mobile */
+  @media (max-width: 640px) {
+    html {
+      @apply text-sm;
+    }
+  }
+}
+
+/* Custom responsive utilities */
+@layer components {
+  .mobile-container {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+  
+  .mobile-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4;
   }
 }
